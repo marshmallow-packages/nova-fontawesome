@@ -3,6 +3,8 @@
 namespace Marshmallow\NovaFontAwesome\Tests\Feature;
 
 use Illuminate\Support\Facades\Http;
+use Laravel\Nova\Http\Middleware\Authenticate;
+use Laravel\Nova\Http\Middleware\Authorize;
 use Marshmallow\NovaFontAwesome\Tests\TestCase;
 
 class FontAwesomeControllerTest extends TestCase
@@ -10,6 +12,10 @@ class FontAwesomeControllerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // The routes are registered behind Nova authentication and the
+        // viewNova gate. These tests cover the controller, not the access.
+        $this->withoutMiddleware([Authenticate::class, Authorize::class]);
 
         // Mock all HTTP requests to Font Awesome API
         Http::fake([
